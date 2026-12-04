@@ -1,5 +1,7 @@
 name: Build APK
-on: workflow_dispatch
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,7 +17,7 @@ jobs:
       - name: Create Android project
         run: |
           flutter create . --platforms=android --org com.roktobondhu --project-name roktobondhu
-          flutter pub add firebase_core:^3.6.0 firebase_auth:^5.3.1 cloud_firestore:^5.4.4 share_plus:^10.0.2 url_launcher:^6.3.0 intl:^0.19.0
+          flutter pub add firebase_core firebase_auth cloud_firestore url_launcher intl share_plus:^10.1.4
           cp main.dart lib/main.dart
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
           sed -i 's|</manifest>|<queries><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="tel"/></intent></queries></manifest>|' android/app/src/main/AndroidManifest.xml
